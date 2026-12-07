@@ -1,0 +1,6 @@
+{
+  "name": "نَزِّل — تحميل الفيديوهات من الإنترنت",
+  "description": "أداة سريعة وآمنة لتنزيل فيديوهات تيك توك وأي فيديو على الإنترنت بجودة عالية وبدون علامة مائية عبر الرابط مباشرة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
