@@ -140,34 +140,38 @@ export async function prepareCompatibleMp4(rawUrl: string, title: string): Promi
     let finalPath = inputPath;
 
     if (codec && codec !== 'h264') {
-      await runBinary(
-        'ffmpeg',
-        [
-          '-y',
-          '-v',
-          'error',
-          '-i',
-          inputPath,
-          '-c:v',
-          'libx264',
-          '-preset',
-          'veryfast',
-          '-crf',
-          '20',
-          '-pix_fmt',
-          'yuv420p',
-          '-c:a',
-          'aac',
-          '-b:a',
-          '128k',
-          '-movflags',
-          '+faststart',
-          outputPath,
-        ],
-        90000
-      );
-      finalPath = outputPath;
-      await fsp.unlink(inputPath).catch(() => {});
+      try {
+        await runBinary(
+          'ffmpeg',
+          [
+            '-y',
+            '-v',
+            'error',
+            '-i',
+            inputPath,
+            '-c:v',
+            'libx264',
+            '-preset',
+            'veryfast',
+            '-crf',
+            '20',
+            '-pix_fmt',
+            'yuv420p',
+            '-c:a',
+            'aac',
+            '-b:a',
+            '128k',
+            '-movflags',
+            '+faststart',
+            outputPath,
+          ],
+          90000
+        );
+        finalPath = outputPath;
+        await fsp.unlink(inputPath).catch(() => {});
+      } catch {
+        finalPath = inputPath;
+      }
     }
 
     const stat = await fsp.stat(finalPath);
